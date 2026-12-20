@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHIPS.GG VIP Transfer Offers</title>
+  <style>
+    :root {
+      --bg: #070708;
+      --card: #111215;
+      --card-inner: #0b0c0e;
+      --border: #2a2d34;
+      --accent: #cfd6e0;
+      --accent-strong: #e8edf4;
+      --accent-glow: rgba(207, 214, 224, 0.18);
+      --text: #f5f7fa;
+      --muted: #9aa3b2;
+      --warn-bg: rgba(212, 218, 228, 0.08);
+      --warn-border: rgba(212, 218, 228, 0.28);
+      --warn-text: #dce2ec;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 980px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .step-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .field-gap {
+      margin-top: 14px;
+    }
+
+    select {
+      width: 100%;
+      background: var(--card-inner);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, select:hover {
+      border-color: var(--accent-strong);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .meta-line {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .meta-line strong {
+      color: var(--text);
+      text-align: right;
+    }
+
+    .offer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .offer-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(207, 214, 224, 0.1);
+      border: 1px solid rgba(207, 214, 224, 0.3);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-pattern {
+      color: #090a0c;
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+    }
+
+    .site-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #090a0c;
+      background: var(--accent-strong);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: opacity 0.2s;
+    }
+
+    .site-link:hover {
+      opacity: 0.88;
+    }
+
+    .site-link-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: border-color 0.2s;
+    }
+
+    .site-link-secondary:hover {
+      border-color: var(--accent-strong);
+    }
+
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .offer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .offer-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .offer-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-strong);
+      position: absolute;
+      left: 0;
+      top: 8px;
+    }
+
+    .step-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 13px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .note-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .contact-pill {
+      display: inline-block;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">CHIPS.GG</div>
+    <h1>VIP Transfer Offers</h1>
+    <p class="subtitle">Filter by transfer pattern or pick a casino to view its transfer process, requirements, and offers.</p>
+
+    <div class="grid">
+      <div class="panel">
+        <span class="step-label">STEP 01</span>
+
+        <label for="patternFilter">Pattern Filter</label>
+        <select id="patternFilter">
+          <option value="ALL">All Patterns</option>
+          <option value="Wager + Tier Match">Wager + Tier Match</option>
+          <option value="Target Cash Table">Target Cash Table</option>
+          <option value="Host / Discretionary">Host / Discretionary</option>
+          <option value="Unconfirmed">Unconfirmed</option>
+        </select>
+
+        <div class="field-gap">
+          <label for="casinoSelect">Select Casino</label>
+          <select id="casinoSelect"></select>
+        </div>
+
+        <div class="meta-line">
+          <span>Pattern</span>
+          <strong id="metaPattern"></strong>
+        </div>
+        <div class="meta-line">
+          <span>Group</span>
+          <strong id="metaPriority"></strong>
+        </div>
+        <div class="meta-line">
+          <span>Target / Review</span>
+          <strong id="metaPeriod"></strong>
+        </div>
+      </div>
+
+      <div class="panel" id="offerPanel"></div>
+    </div>
+  </div>
+
+  <script>
+    const CASINOS = [
+      {
+        name: "Goated",
+        group: "Published Program",
+        pattern: "Wager + Tier Match",
+        link: "https://www.goated.com/help/article/9671083-vip-transfer",
+        linkLabel: "VIP Transfer Guide",
+        period: "30 days",
+        process: "Submit VIP transfer form, provide previous casino username, lifetime wager and VIP level.",
+        verification: "$0 Limbo bet link from the previous casino.",
+        requirements: "Complete assigned wager target within 30 days.",
+        offers: [
+          "$100K transfer -> $10K wager -> Gold 1",
+          "$450K transfer -> $50K wager -> Platinum 1",
+          "$1.3M transfer -> $120K wager -> Pearl 1",
+          "$3M transfer -> $250K wager -> Sapphire 1"
+        ],
+        rewards: "Estimated cash bonus of $38 to $2,813 depending on game edge and target.",
+        contact: "Goated VIP Transfer / Help Center"
+      },
+      {
+        name: "Rizzy",
+        group: "Published Program",
+        pattern: "Wager + Tier Match",
+        link: "https://rizzy.com",
+        linkLabel: "Rizzy Site",
+        period: "30 days",
+        process: "Submit existing VIP proof through Live Chat or email.",
+        requirements: "Complete assigned wager target within 30 days.",
+        table: {
+          headers: ["Transfer Amount", "Wager Target", "VIP Level"],
+          rows: [
+            ["$100K", "$10K", "Gold 1"],
+            ["$450K", "$50K", "Platinum 1"],
+            ["$1.3M", "$120K", "Opal 1"],
+            ["$3M", "$250K", "Ruby 1"],
+            ["$7M", "$500K", "Emerald 1"],
+            ["$20M", "$1M", "Diamond 1"]
+          ]
+        },
+        perks: ["Cashback", "Personalized bonuses", "Gifts and events", "Dedicated VIP manager"],
+        note: "Mirrors Goated's tier/wager ladder, though cash bonus is not automatically guaranteed.",
+        contact: "Rizzy.com Live Chat / Email"
+      },
+      {
+        name: "YEET",
+        group: "Published Program",
+        pattern: "Target Cash Table",
+        link: "https://yeet.com/rewards",
+        linkLabel: "YEET Rewards",
+        period: "45 days",
+        process: "Contact live chat or email tier matching team.",
+        verification: "VIP proof (usually under 10 minutes).",
+        requirements: "$250K+ previous casino wager, $100+ YEET deposit and VIP proof.",
+        table: {
+          headers: ["Wager Target", "Cash Bonus"],
+          rows: [
+            ["$250K", "$1,500"],
+            ["$500K", "$3,000"],
+            ["$1M", "$6,000"],
+            ["$2.5M", "$15,000"],
+            ["$5M", "$30,000"],
+            ["$10M", "$60,000"],
+            ["$25M", "$150,000"]
+          ]
+        },
+        perks: ["Daily reloads", "Increased rakeback", "Weekly and monthly bonuses", "VIP host"],
+        contact: "tiermatching@yeet.com"
+      },
+      {
+        name: "Thrill",
+        group: "Published Program",
+        pattern: "Target Cash Table",
+        link: "https://thrill.com",
+        linkLabel: "Thrill Site",
+        period: "Assigned period",
+        process: "Log in -> Live Chat -> select Initiate VIP Transfer.",
+        verification: "Proof of current VIP tier or wagering history.",
+        requirements: "At least $1.5M wagered on previous casino.",
+        offers: ["VIP tier upgrade and reward amount after completing assigned XP target."],
+        perks: ["Higher VIP rewards", "Tier recognition"],
+        note: "Not available to existing accounts with 25,000 XP or more.",
+        contact: "Thrill Help Center / Live Chat"
+      },
+      {
+        name: "Razed",
+        group: "Published Program",
+        pattern: "Target Cash Table",
+        link: "https://www.razed.com/promotions/vip-transfer/",
+        linkLabel: "Razed VIP Transfer",
+        period: "Assigned period",
+        process: "Contact Live Support and provide proof of existing VIP account ownership.",
+        offers: [
+          "VIP Boost with assigned wager and deposit target",
+          "Cash bonus formula: Wager requirement x average house edge x 20%"
+        ],
+        perks: ["Permanent boosted VIP rank", "Level-up rewards"],
+        note: "Target must be completed within the assigned period.",
+        contact: "Razed Live Support"
+      },
+      {
+        name: "Dicey",
+        group: "Published Program",
+        pattern: "Host / Discretionary",
+        link: "https://dicey.com",
+        linkLabel: "Dicey Site",
+        secondaryLink: { url: "https://dicey.com/vip-transfer", label: "VIP Transfer Page" },
+        period: "30-day bounty",
+        process: "Contact VIP host or submit transfer request with previous VIP proof.",
+        verification: "Screen recording of previous account and VIP tier.",
+        offers: [
+          "30-day wager bounty up to $200,000",
+          "Weekly lossback up to 15%",
+          "5% deposit bonus up to $5,000, subject to review"
+        ],
+        perks: ["Matched VIP tier", "Personal host", "Instant rakeback"],
+        note: "The host provides the final offer in writing before deposit.",
+        contact: "Dicey VIP Host / Help Center"
+      },
+      {
+        name: "Qzino",
+        group: "Published Program",
+        pattern: "Host / Discretionary",
+        link: "https://qzino.com/vip-club",
+        linkLabel: "Qzino VIP Club",
+        period: "Trial period",
+        process: "Submit VIP Transfer application and provide proof of your existing VIP tier.",
+        requirements: "Complete assigned conditions during a trial period.",
+        offers: ["Fast-track VIP status, personal manager and VIP rewards."],
+        perks: ["Up to 40% cashback", "Up to 15% rakeback", "VIP bonuses", "Birthday rewards"],
+        note: "Transfer participants have separate VIP conditions."
+      },
+      {
+        name: "Whale.io",
+        group: "Published Program",
+        pattern: "Host / Discretionary",
+        link: "https://whale.io",
+        linkLabel: "Whale.io Site",
+        period: "Confirm with host",
+        process: "Log in -> open main menu -> select VIP Transfer -> follow instructions in the dedicated chat.",
+        offers: [
+          "VIP status transfer and upgraded perks",
+          "Advertised rewards: up to 25% cashback and $222,222 in rewards to claim"
+        ],
+        note: "Individual qualification and reward conditions need confirmation."
+      },
+      {
+        name: "Cybet",
+        group: "Published Program",
+        pattern: "Host / Discretionary",
+        link: "https://cybet.com",
+        linkLabel: "Cybet Site",
+        secondaryLink: { url: "https://cybet.com/promotions", label: "Promotions" },
+        period: "Confirm with team",
+        process: "Submit VIP Transfer request with verifiable previous VIP information.",
+        requirements: "Minimum activity requirements and successful verification.",
+        offers: ["Higher-tier VIP benefits, potential lossback and VIP host."],
+        perks: ["Rakeback", "Weekly and monthly bonuses", "Priority withdrawals"],
+        note: "Exact transfer targets and rewards require confirmation."
+      },
+      {
+        name: "Housebets",
+        group: "Published Program",
+        pattern: "Host / Discretionary",
+        link: "https://www.housebets.com",
+        linkLabel: "Housebets Site",
+        period: "30-day VIP Challenges",
+        process: "Log in -> contact live chat -> request VIP status transfer.",
+        requirements: "Account activity and previous casino VIP status are assessed.",
+        offers: ["Potential VIP status matching."],
+        perks: ["30-day VIP Challenges with wagering targets and completion rewards"],
+        note: "Eligibility is account-specific."
+      },
+      {
+        name: "Wager.com",
+        group: "Published Program",
+        pattern: "Host / Discretionary",
+        link: "https://wager.com",
+        linkLabel: "Wager.com Site",
+        secondaryLink: { url: "https://wager.com/promotions/vip-transfer/", label: "VIP Transfer" },
+        period: "Immediate after match",
+        steps: [
+          "Contact customer support.",
+          "Get connected with VIP transfer team.",
+          "Submit existing VIP status proof.",
+          "Receive tier assessment.",
+          "Activate matched VIP status."
+        ],
+        offers: ["Status matching and immediate access to daily, weekly and monthly reward tiers."],
+        perks: ["Dedicated VIP team", "Enhanced rewards"]
+      },
+      {
+        name: "Cloudbet",
+        group: "Published Program",
+        pattern: "Host / Discretionary",
+        link: "https://www.cloudbet.com",
+        linkLabel: "Cloudbet Site",
+        secondaryLink: {
+          url: "https://www.cloudbet.com/en/support/articles/502444-does-cloudbet-offer-a-vip-transfer-program",
+          label: "VIP Transfer Guide"
+        },
+        period: "~5 business days",
+        process: "Complete VIP Transfer application.",
+        requirements: "Previous VIP tier, recent wagering volume and betting frequency.",
+        offers: ["Matched or potentially higher VIP tier."],
+        perks: ["Dedicated VIP host", "Level-up bonuses", "Rakeback", "Rewards Calendar payouts"],
+        note: "Immediate cash rewards are discretionary."
+      },
+      {
+        name: "Jackpot.bet",
+        group: "Published Program",
+        pattern: "Host / Discretionary",
+        link: "https://jackpot.bet",
+        linkLabel: "Jackpot.bet Site",
+        period: "Negotiated individually",
+        process: "Contact live chat or email support@jackpot.bet with existing VIP status and wagering history.",
+        offers: ["VIP status matching and comparable benefits."],
+        perks: ["Instant rakeback", "Weekly and monthly rewards", "Dedicated VIP representative"],
+        note: "Transfer terms and exact welcome reward are negotiated individually.",
+        contact: "support@jackpot.bet"
+      },
+      {
+        name: "2UP",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://2up.io/",
+        linkLabel: "2UP Site",
+        period: "Confirm with support",
+        process: "VIP program published, but specific transfer terms not located.",
+        offers: [
+          "Instant rakeback",
+          "Level-up bonuses",
+          "Weekly and monthly bonuses",
+          "Daily loyalty reloads",
+          "Lossback from Obsidian level",
+          "Dedicated VIP host"
+        ],
+        note: "Transfer requires direct confirmation with VIP support.",
+        contact: "2up.io VIP Support"
+      },
+      {
+        name: "Degen",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://degencity.com",
+        linkLabel: "Degen Site",
+        period: "Not specified",
+        process: "Specific published transfer process not located.",
+        offers: [
+          "Rank-up bonuses",
+          "Daily, weekly and monthly cashback",
+          "Personalized reload bonuses",
+          "Real-time rakeback",
+          "Exclusive VIP promotions"
+        ],
+        note: "VIP access is invitation-based. Confirm transfer eligibility directly with VIP support.",
+        contact: "Degen VIP Support"
+      },
+      {
+        name: "Reels",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://reels.io",
+        linkLabel: "Reels Site",
+        period: "Offer-specific",
+        process: "Published transfer page identified; detailed official terms need confirmation.",
+        verification: "Existing casino VIP proof.",
+        requirements: "Reported activation deposit: $1,000.",
+        offers: [
+          "10% first-deposit bonus",
+          "Up to 25% monthly net lossback",
+          "Welcome wagering challenges"
+        ],
+        note: "Third-party research, not independently confirmed against official transfer terms."
+      },
+      {
+        name: "Lucky.fun",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://lucky.fun/",
+        linkLabel: "Lucky.fun Site",
+        period: "Not specified",
+        process: "Log in or create account -> complete VIP Transfer application.",
+        offers: ["Personalized onboarding offer from VIP host."],
+        perks: ["Access to VIP benefits after onboarding"],
+        note: "Specific wagering target is not publicly specified on the transfer page."
+      },
+      {
+        name: "BC.Game",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://bc.game/vip-detail",
+        linkLabel: "BC.Game VIP Club",
+        period: "Contact VIP team",
+        process: "VIP Transfer feature available.",
+        offers: ["Transfer existing VIP status and unlock VIP Club benefits once requirements are fulfilled."],
+        perks: ["Personalized VIP support", "Promotions", "Exclusive rewards"],
+        note: "Specific transfer requirements must be confirmed with the VIP team."
+      },
+      {
+        name: "FortuneJack",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://fortunejack.com/",
+        linkLabel: "FortuneJack Site",
+        period: "Not specified",
+        process: "Status match identified in research list.",
+        offers: ["Request VIP tier assessment and personalized welcome offer."],
+        note: "Specific process and offer not independently verified."
+      },
+      {
+        name: "Bets.io",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://www.bets.io/vip",
+        linkLabel: "Bets.io VIP Club",
+        period: "Not specified",
+        process: "Contact VIP team via email to transfer existing VIP status from another brand.",
+        perks: ["Premium bonuses", "Personalized cashback", "Free bets", "Gifts", "VIP assistant", "Enhanced betting limits"],
+        note: "Specific transfer reward not publicly specified.",
+        contact: "vip@bets.io"
+      },
+      {
+        name: "BetPanda",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://betpandacasino.io/en/",
+        linkLabel: "BetPanda Site",
+        period: "Not specified",
+        process: "Status matching identified in research list.",
+        offers: ["Request previous VIP tier assessment and available transfer incentives."],
+        note: "Specific process not independently verified."
+      },
+      {
+        name: "Wild.io",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://wildio.co.uk/",
+        linkLabel: "Wild.io Site",
+        period: "Not specified",
+        process: "Published status matching identified in research list.",
+        offers: ["Contact VIP support for transfer conditions."],
+        note: "Specific offer and requirements not independently verified."
+      },
+      {
+        name: "Gamdom",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://gamdom.com",
+        linkLabel: "Gamdom Site",
+        period: "Not specified",
+        process: "Specific public transfer procedure not located. Request assessment through Live Support.",
+        perks: ["Cash bonuses", "Reloads", "Wagering promotions", "Promo codes", "Dedicated VIP manager", "Fee-free withdrawals"],
+        note: "VIP access is invitation-based."
+      },
+      {
+        name: "Metaspins",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://metaspins.com",
+        linkLabel: "Metaspins Site",
+        period: "Not specified",
+        process: "Transfer enquiries accepted according to research list.",
+        offers: ["Request VIP tier matching, wagering target and welcome reward details."],
+        note: "Specific process and offer not independently verified."
+      },
+      {
+        name: "Acebet",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://acebet.cc",
+        linkLabel: "Acebet Site",
+        period: "Not specified",
+        process: "Contact support and ask for an external VIP status assessment.",
+        offers: ["Transfer offer not publicly verified."],
+        perks: ["Missions and wagering-based progression"],
+        note: "Acebet has multiple similarly named platforms. Confirm this is the same Acebet shown in your list before submitting personal information."
+      },
+      {
+        name: "Spartans",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://spartans.com",
+        linkLabel: "Spartans Site",
+        period: "Manual check",
+        process: "No published external VIP transfer process found. Ask whether they offer manual VIP status matching.",
+        perks: ["CashRake on bets", "Weekly and monthly lossback", "Personal VIP host from Gold", "Faster payouts", "Level-up rewards"]
+      },
+      {
+        name: "Shock",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://shock.com",
+        linkLabel: "Shock Site",
+        period: "Manual check",
+        process: "No published external VIP transfer procedure found. Contact support and request a manual VIP transfer assessment.",
+        perks: ["Instant rakeback", "Personalized daily reloads", "Weekly/monthly bonuses", "Lossback", "Rank-up rewards", "Dedicated VIP host"]
+      },
+      {
+        name: "Solcasino",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://solcasino.io",
+        linkLabel: "Solcasino Site",
+        period: "Manual check",
+        process: "No confirmed external VIP transfer program found. Ask VIP support about status matching and personalized onboarding.",
+        perks: ["Level-up bonuses", "Rakeback", "Wager-based progression", "Periodic rewards"]
+      },
+      {
+        name: "Bluff",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://bluff.com",
+        linkLabel: "Bluff Site",
+        period: "Not specified",
+        process: "Third-party reporting indicates VIP transfers. Contact VIP support through the VIP page or Telegram with proof of existing VIP status.",
+        perks: ["Daily, weekly and monthly rewards"],
+        note: "Exact transfer requirements and bonuses were not confirmed through an official transfer page."
+      },
+      {
+        name: "ToshiBet",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://toshi.bet",
+        linkLabel: "ToshiBet Site",
+        secondaryLink: { url: "https://toshi.bet/vip", label: "VIP Page" },
+        period: "Manual check",
+        process: "No confirmed published external VIP transfer procedure found. Request manual status matching and a welcome offer.",
+        contact: "ToshiBet VIP Support"
+      },
+      {
+        name: "Betstrike",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://betstrike.com",
+        linkLabel: "Betstrike Site",
+        period: "Manual check",
+        process: "No published external VIP transfer program found. Contact support@betstrike.com and request a VIP transfer assessment.",
+        perks: ["Advertised 20% instant rakeback on bets"],
+        contact: "support@betstrike.com"
+      },
+      {
+        name: "CoinCasino",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://coincasino.com",
+        linkLabel: "CoinCasino Site",
+        period: "Manual check",
+        process: "Third-party reporting describes a VIP status-match process.",
+        steps: [
+          "Complete VIP Match Form.",
+          "Email support@coincasino.com.",
+          "Submit existing VIP status proof.",
+          "Await tier assessment."
+        ],
+        offers: ["Reported welcome bonus, cashback and potentially higher withdrawal limits."],
+        perks: ["Personal account host", "Weekly cashback"],
+        note: "Confirm the current application form and offer directly with the casino.",
+        contact: "support@coincasino.com"
+      },
+      {
+        name: "Flush",
+        group: "Unconfirmed / Additional",
+        pattern: "Unconfirmed",
+        link: "https://flush.com",
+        linkLabel: "Flush Site",
+        secondaryLink: { url: "https://flush.com/vip/", label: "VIP Page" },
+        period: "Manual check",
+        process: "No confirmed published external VIP transfer procedure found. Contact VIP support for a manual transfer evaluation.",
+        perks: ["Daily, weekly and monthly cashback", "Increasing rakeback", "Level-up cash rewards", "Dedicated VIP host", "Tailored reload bonuses"]
+      }
+    ];
+
+    const patternFilter = document.getElementById("patternFilter");
+    const select = document.getElementById("casinoSelect");
+    const offerPanel = document.getElementById("offerPanel");
+    const metaPattern = document.getElementById("metaPattern");
+    const metaPriority = document.getElementById("metaPriority");
+    const metaPeriod = document.getElementById("metaPeriod");
+
+    function populateSelect(pattern) {
+      select.innerHTML = "";
+      const filtered = CASINOS
+        .map((c, idx) => ({ c, idx }))
+        .filter(({ c }) => pattern === "ALL" || c.pattern === pattern);
+
+      filtered.forEach(({ c, idx }, listIdx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${listIdx + 1}. ${c.name}`;
+        select.appendChild(opt);
+      });
+
+      if (filtered.length > 0) {
+        select.value = filtered[0].idx;
+        renderOffer(filtered[0].idx);
+      }
+    }
+
+    function renderOffer(index) {
+      const c = CASINOS[index];
+      metaPattern.textContent = c.pattern;
+      metaPriority.textContent = c.group;
+      metaPeriod.textContent = c.period;
+
+      const secondaryBtn = c.secondaryLink
+        ? `<a class="site-link-secondary" href="${c.secondaryLink.url}" target="_blank" rel="noopener noreferrer">${c.secondaryLink.label} ↗</a>`
+        : "";
+
+      let html = `
+        <div class="offer-header">
+          <div class="offer-title">${c.name}</div>
+          <div class="header-actions">
+            <span class="badge badge-pattern">${c.pattern}</span>
+            <span class="badge">${c.group}</span>
+            ${secondaryBtn}
+            <a class="site-link" href="${c.link}" target="_blank" rel="noopener noreferrer">${c.linkLabel || "Visit Site"} ↗</a>
+          </div>
+        </div>
+      `;
+
+      if (c.process) {
+        html += `<div class="section"><div class="section-title">Process</div><p>${c.process}</p></div>`;
+      }
+      if (c.steps && c.steps.length) {
+        html += `<div class="section"><div class="section-title">Transfer Steps</div><ol class="step-list">${c.steps.map(s => `<li>${s}</li>`).join("")}</ol></div>`;
+      }
+      if (c.verification) {
+        html += `<div class="section"><div class="section-title">Verification</div><p>${c.verification}</p></div>`;
+      }
+      if (c.requirements) {
+        html += `<div class="section"><div class="section-title">Requirements</div><p>${c.requirements}</p></div>`;
+      }
+      if (c.offers && c.offers.length) {
+        html += `<div class="section"><div class="section-title">Offers</div><ul class="offer-list">${c.offers.map(o => `<li>${o}</li>`).join("")}</ul></div>`;
+      }
+      if (c.table) {
+        html += `
+          <div class="section">
+            <div class="section-title">Transfer Tiers & Rewards</div>
+            <table>
+              <thead><tr>${c.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+              <tbody>${c.table.rows.map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (c.rewards) {
+        html += `<div class="section"><div class="section-title">Rewards</div><p>${c.rewards}</p></div>`;
+      }
+      if (c.perks && c.perks.length) {
+        html += `<div class="section"><div class="section-title">Perks</div><ul class="offer-list">${c.perks.map(p => `<li>${p}</li>`).join("")}</ul></div>`;
+      }
+      if (c.note) {
+        html += `<div class="section"><div class="note-box">${c.note}</div></div>`;
+      }
+      if (c.contact) {
+        html += `<div class="section"><div class="section-title">Contact</div><span class="contact-pill">${c.contact}</span></div>`;
+      }
+
+      offerPanel.innerHTML = html;
+    }
+
+    patternFilter.addEventListener("change", (e) => populateSelect(e.target.value));
+    select.addEventListener("change", (e) => renderOffer(Number(e.target.value)));
+    populateSelect("ALL");
+  </script>
+</body>
+</html>
